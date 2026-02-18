@@ -1,0 +1,35 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      routes:
+        - id: customer-service
+          uri: lb://CUSTOMER-SERVICE
+          predicates:
+            - Path=/customers/**
+
+        - id: plan-service
+          uri: lb://PLAN-SERVICE
+          predicates:
+            - Path=/plans/**
+
+        - id: recharge-service
+          uri: lb://RECHARGE-SERVICE
+          predicates:
+            - Path=/recharge/**
+
+        - id: complaint-service
+          uri: lb://COMPLAINT-SERVICE
+          predicates:
+            - Path=/complaints/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+

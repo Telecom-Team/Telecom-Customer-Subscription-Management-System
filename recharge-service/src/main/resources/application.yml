@@ -1,0 +1,28 @@
+spring:
+  config:
+    import: optional:configserver:http://localhost:8888
+  application:
+    name: recharge-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/recharge_db
+    username: root
+    password: Varatharaj@123
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      planService:
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
